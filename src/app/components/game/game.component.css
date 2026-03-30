@@ -1,0 +1,69 @@
+.game-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  overflow: hidden;
+}
+
+#game-container {
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+}
+
+#game-container canvas {
+  display: block;
+}
+
+/* Rotate overlay - hidden by default */
+.rotate-overlay {
+  display: none;
+}
+
+/* Show only on portrait mobile */
+@media (max-width: 768px) and (orientation: portrait) {
+  .rotate-overlay {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+  }
+
+  .rotate-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .rotate-icon {
+    font-size: 60px;
+    animation: rotateAnim 2s ease-in-out infinite;
+  }
+
+  .rotate-text {
+    font-size: 16px;
+    color: #FFD700;
+    line-height: 1.6;
+  }
+
+  @keyframes rotateAnim {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(90deg); }
+  }
+}

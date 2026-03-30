@@ -1,0 +1,17 @@
+<main class="game-container">
+  @if (currentGameState) {
+    @if (currentGameState.gameStatus === 'menu') {
+      <app-menu></app-menu>
+    } @else if (currentGameState.gameStatus === 'playing') {
+      <app-game></app-game>
+    } @else if (currentGameState.gameStatus === 'gameover') {
+      <app-gameover></app-gameover>
+    } @else if (currentGameState.gameStatus === 'pacman') {
+      <app-pacman></app-pacman>
+    } @else if (currentGameState.gameStatus === 'pacman_gameover') {
+      <app-pacman-gameover></app-pacman-gameover>
+    } @else if (currentGameState.gameStatus === 'minesweeper') {
+      <app-minesweeper></app-minesweeper>
+    }
+  }
+</main>

@@ -1,0 +1,162 @@
+<div class="menu-container">
+  <img src="assets/chicken_love_you_logo.png" alt="" class="bg-logo" />
+  <div class="menu-layout">
+    <div class="menu-center">
+      <!-- MAIN VIEW -->
+      @if (activeView === 'main') {
+        <h1 class="brand-title">CHICKEN LOVE YOU</h1>
+        <h2 class="game-title">CHICKEN HUNT</h2>
+        <p class="game-desc">¡Caza los pollos de goma voladores!</p>
+
+        <div class="home-content">
+          <div class="home-left">
+            <div class="instructions">
+              <div class="inst-item">
+                <span class="inst-icon">🎯</span>
+                <span>Haz clic en los pollos para cazarlos</span>
+              </div>
+              <div class="inst-item">
+                <span class="inst-icon">🔫</span>
+                <span>3 disparos por pollo · -25 pts si fallas</span>
+              </div>
+              <div class="inst-item">
+                <span class="inst-icon">💀</span>
+                <span>Si escapan 3 pollos, pierdes</span>
+              </div>
+              <div class="inst-item">
+                <span class="inst-icon">⚡</span>
+                <span>Cada ronda los pollos son más rápidos</span>
+              </div>
+            </div>
+
+            <button class="secondary-button lb-button" (click)="showLeaderboard()">🏆 CHICKEN MASTERS</button>
+            <button class="secondary-button prizes-button" (click)="showPrizes()">🎁 PREMIOS</button>
+            <button class="play-button" (click)="startGame()">🎯 CHICKEN HUNT</button>
+            <button class="play-button pacman-button" (click)="startPacman()">👻 CHICKEN PAC</button>
+            <button class="play-button minesweeper-button" (click)="startMinesweeper()">💣 CHICKEN SWEEP</button>
+          </div>
+
+          <div class="home-right">
+            <img src="assets/character.png" alt="Personaje" class="home-character" />
+            <img src="assets/chicken_hit.png" alt="Pollo cazado" class="home-chicken-hit" />
+            <img src="assets/cloud.png" alt="Nube" class="home-cloud" />
+          </div>
+        </div>
+
+        <p class="footer-text">¡Ven por tu recompensa en Chicken Love You!</p>
+      }
+
+      <!-- LEADERBOARD VIEW -->
+      @if (activeView === 'leaderboard') {
+        <h2 class="view-title">🏆 CHICKEN MASTERS</h2>
+
+        @if (loadingLeaderboard) {
+          <p class="loading-msg">Cargando ranking...</p>
+        } @else if (leaderboard.length === 0) {
+          <p class="empty-msg">¡Aún no hay puntajes! Sé el primero en jugar.</p>
+        } @else {
+          <!-- PODIO TOP 3 -->
+          <div class="podium-container">
+            <!-- 2do lugar (izquierda) -->
+            @if (topThree[1]) {
+              <div class="podium-place podium-second">
+                <div class="podium-medal">🥈</div>
+                <div class="podium-name">{{ topThree[1].name }}</div>
+                <div class="podium-score">{{ topThree[1].score }}</div>
+                <div class="podium-round">Ronda {{ topThree[1].round }}</div>
+                <div class="podium-pedestal pedestal-2">2</div>
+              </div>
+            }
+            <!-- 1er lugar (centro) -->
+            @if (topThree[0]) {
+              <div class="podium-place podium-first">
+                <div class="podium-crown">👑</div>
+                <div class="podium-medal">🥇</div>
+                <div class="podium-name">{{ topThree[0].name }}</div>
+                <div class="podium-score">{{ topThree[0].score }}</div>
+                <div class="podium-round">Ronda {{ topThree[0].round }}</div>
+                <div class="podium-pedestal pedestal-1">1</div>
+              </div>
+            }
+            <!-- 3er lugar (derecha) -->
+            @if (topThree[2]) {
+              <div class="podium-place podium-third">
+                <div class="podium-medal">🥉</div>
+                <div class="podium-name">{{ topThree[2].name }}</div>
+                <div class="podium-score">{{ topThree[2].score }}</div>
+                <div class="podium-round">Ronda {{ topThree[2].round }}</div>
+                <div class="podium-pedestal pedestal-3">3</div>
+              </div>
+            }
+          </div>
+
+          <!-- RESTO DEL RANKING -->
+          @if (restOfLeaderboard.length > 0) {
+            <div class="rest-label">Resto del ranking</div>
+            <div class="leaderboard-scroll">
+              @for (entry of restOfLeaderboard; track entry.name + entry.score + entry.timestamp; let i = $index) {
+                <div class="lb-row">
+                  <span class="lb-rank">{{ i + 4 }}</span>
+                  <span class="lb-name">{{ entry.name }}</span>
+                  <span class="lb-score">{{ entry.score }}</span>
+                  <span class="lb-round">R{{ entry.round }}</span>
+                </div>
+              }
+            </div>
+          }
+        }
+
+        <button class="secondary-button back-button" (click)="backToMain()">← VOLVER</button>
+      }
+
+      <!-- PRIZES VIEW -->
+      @if (activeView === 'prizes') {
+        <h2 class="view-title">🎁 PREMIOS</h2>
+        <p class="prizes-desc">¡Juega y gana descuentos reales en Chicken Love You!</p>
+
+        <!-- PREMIO MAYOR -->
+        <div class="prize-card prize-top">
+          <span class="prize-icon">{{ prizes[5].icon }}</span>
+          <div class="prize-info">
+            <div class="prize-title prize-title-top">{{ prizes[5].title }}</div>
+            <div class="prize-range">{{ prizes[5].minScore }}+ pts</div>
+            <div class="prize-discount prize-discount-top">{{ prizes[5].discount }}</div>
+          </div>
+        </div>
+
+        <!-- PODIO: 1ro, 2do, 3ro -->
+        <div class="prizes-section-label">🏅 Podio</div>
+        <div class="prizes-list">
+          @for (prize of [prizes[4], prizes[3], prizes[2]]; track prize.title) {
+            <div class="prize-card prize-podio">
+              <span class="prize-icon-sm">{{ prize.icon }}</span>
+              <div class="prize-info">
+                <div class="prize-title">{{ prize.title }}</div>
+                <div class="prize-range">{{ prize.minScore }} - {{ prize.maxScore }} pts</div>
+                <div class="prize-discount">{{ prize.discount }}</div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <!-- RESTO -->
+        <div class="prizes-section-label">🎟️ Otros premios</div>
+        <div class="prizes-list">
+          @for (prize of [prizes[1], prizes[0]]; track prize.title) {
+            <div class="prize-card prize-other">
+              <span class="prize-icon-sm">{{ prize.icon }}</span>
+              <div class="prize-info">
+                <div class="prize-title">{{ prize.title }}</div>
+                <div class="prize-range">{{ prize.minScore }} - {{ prize.maxScore }} pts</div>
+                <div class="prize-discount">{{ prize.discount }}</div>
+              </div>
+            </div>
+          }
+        </div>
+
+        <p class="prizes-note">Muestra tu pantalla de Game Over en el local para canjear</p>
+        <button class="secondary-button back-button" (click)="backToMain()">← VOLVER</button>
+      }
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<div class="gameover-container">
+  <div class="gameover-content">
+    <h1 class="gameover-title">GAME OVER</h1>
+
+    <div class="gameover-row">
+      <!-- Score + Name -->
+      <div class="gameover-col">
+        <div class="score-block">
+          <span class="score-label">PUNTUACIÓN</span>
+          <span class="score-value">{{ gameState.score }}</span>
+          <div class="round-info">Ronda {{ gameState.round }}</div>
+        </div>
+        @if (gameState.score === gameState.highScore && gameState.score > 0) {
+          <div class="new-record">¡NUEVO RÉCORD!</div>
+        }
+        @if (!saved) {
+          <div class="name-input-block">
+            <label class="name-label">Tu nombre para el ranking:</label>
+            <div class="name-row">
+              <input type="text" [(ngModel)]="playerName" placeholder="NOMBRE" maxlength="12" class="name-input" (keyup.enter)="saveScore()" [disabled]="saving" />
+              <button class="btn-save" (click)="saveScore()" [disabled]="saving">{{ saving ? '...' : 'OK' }}</button>
+            </div>
+          </div>
+        } @else {
+          <div class="saved-msg">¡Guardado! Posición #{{ rankPosition }}</div>
+        }
+      </div>
+
+      <!-- Prize + Reward -->
+      <div class="gameover-col">
+        <div class="prize-won">
+          <span class="prize-won-icon">{{ prize.icon }}</span>
+          <div class="prize-won-title">{{ prize.title }}</div>
+          <div class="prize-won-discount">{{ prize.discount }}</div>
+        </div>
+        <div class="reward-box">
+          <h2 class="reward-title">¡TU RECOMPENSA!</h2>
+          <p class="reward-desc">Muestra esta pantalla en Chicken Love You</p>
+          <div class="reward-code">POLLO{{ gameState.score }}LOVE</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gameover-buttons">
+      <button class="btn-play" (click)="playAgain()">JUGAR DE NUEVO</button>
+      <button class="btn-menu" (click)="backToMenu()">MENÚ PRINCIPAL</button>
+    </div>
+    <div class="footer-text">¡Gracias por jugar!</div>
+  </div>
+</div>

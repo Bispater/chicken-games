@@ -1,0 +1,329 @@
+.gameover-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #fff;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.gameover-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* Desktop: larger elements */
+@media (min-width: 1024px) {
+  .gameover-content {
+    gap: 32px;
+    max-width: 1000px;
+    transform: scale(1.15);
+  }
+}
+
+.gameover-row {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.gameover-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.gameover-buttons {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  max-width: 500px;
+}
+
+.gameover-title {
+  font-size: 28px;
+  color: #FF6B6B;
+  text-shadow: 3px 3px 0px #000;
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+.score-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #FFD700;
+  border-radius: 6px;
+  padding: 12px 20px;
+  width: 100%;
+}
+
+.score-label {
+  font-size: 9px;
+  color: #aaa;
+}
+
+.score-value {
+  font-size: 32px;
+  color: #00FF00;
+  text-shadow: 0 0 10px #00FF00;
+}
+
+.new-record {
+  font-size: 12px;
+  color: #FFD700;
+  animation: pulse 0.5s ease infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.7; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.05); }
+}
+
+.round-info {
+  font-size: 12px;
+  color: #4ECDC4;
+  margin-top: 2px;
+}
+
+.reward-box {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  border-radius: 8px;
+  padding: 16px 16px;
+  color: #000;
+  text-align: center;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reward-title {
+  font-size: 12px;
+  margin: 0;
+}
+
+.reward-desc {
+  font-size: 8px;
+  color: #333;
+  margin: 0;
+}
+
+.reward-code {
+  background: rgba(0, 0, 0, 0.85);
+  border-radius: 4px;
+  padding: 10px;
+  font-size: 14px;
+  color: #00FF00;
+  letter-spacing: 2px;
+  word-break: break-all;
+}
+
+.btn-play,
+.btn-menu {
+  flex: 1;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #fff;
+}
+
+.btn-play {
+  background: linear-gradient(135deg, #4ECDC4, #44AF69);
+}
+
+.btn-play:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 15px rgba(78, 205, 196, 0.5);
+}
+
+.btn-menu {
+  background: linear-gradient(135deg, #FF6B6B, #EE5A24);
+}
+
+.btn-menu:hover {
+  transform: scale(1.03);
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.5);
+}
+
+.footer-text {
+  font-size: 8px;
+  color: #555;
+}
+
+/* Name input */
+.name-input-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.name-label {
+  font-size: 8px;
+  color: #aaa;
+}
+
+.name-row {
+  display: flex;
+  gap: 6px;
+}
+
+.name-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid #FFD700;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 11px;
+  color: #fff;
+  outline: none;
+  text-transform: uppercase;
+  min-width: 0;
+}
+
+.name-input::placeholder {
+  color: #555;
+}
+
+.name-input:focus {
+  border-color: #00FF00;
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.3);
+}
+
+.btn-save {
+  background: #FFD700;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: 'Press Start 2P', 'Courier New', monospace;
+  font-size: 11px;
+  color: #000;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-save:hover {
+  background: #FFA500;
+  transform: scale(1.05);
+}
+
+.saved-msg {
+  font-size: 11px;
+  color: #00FF00;
+  text-shadow: 0 0 8px rgba(0, 255, 0, 0.4);
+  padding: 6px 0;
+}
+
+/* Prize won */
+.prize-won {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid #FFD700;
+  border-radius: 8px;
+  padding: 14px 16px;
+  width: 100%;
+}
+
+.prize-won-icon {
+  font-size: 36px;
+}
+
+.prize-won-title {
+  font-size: 12px;
+  color: #FFD700;
+}
+
+.prize-won-discount {
+  font-size: 11px;
+  color: #00FF00;
+  text-shadow: 0 0 6px rgba(0, 255, 0, 0.3);
+}
+
+/* === MOBILE RESPONSIVE === */
+@media (max-width: 600px) {
+  .gameover-container {
+    padding: 12px 8px;
+    align-items: flex-start;
+  }
+
+  .gameover-content {
+    gap: 10px;
+  }
+
+  .gameover-title {
+    font-size: 20px;
+  }
+
+  .gameover-row {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .gameover-buttons {
+    flex-direction: column;
+    gap: 8px;
+    max-width: 100%;
+  }
+
+  .score-value {
+    font-size: 24px;
+  }
+
+  .reward-code {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  .btn-play,
+  .btn-menu {
+    font-size: 11px;
+    padding: 12px 12px;
+  }
+}
+
+/* Landscape mobile */
+@media (max-height: 500px) {
+  .gameover-container {
+    padding: 8px 16px;
+  }
+
+  .gameover-title {
+    font-size: 20px;
+  }
+
+  .gameover-row {
+    flex-direction: row;
+  }
+
+  .score-value {
+    font-size: 24px;
+  }
+
+  .gameover-buttons {
+    flex-direction: row;
+  }
+}
